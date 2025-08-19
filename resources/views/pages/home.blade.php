@@ -19,7 +19,7 @@
 
         <flux:separator variant="subtle"/>
 
-        <div class="prose">
+        <div class="prose dark:prose-invert">
             {!! str($resume->toMarkdown())->markdown() !!}
         </div>
     </flux:main>
