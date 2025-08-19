@@ -33,6 +33,7 @@ use Illuminate\Notifications\Notifiable;
  * @property-read Collection<int,Work> $works
  * @property-read Collection<int,Volunteer> $volunteers
  * @property-read Collection<int,Education> $educations
+ * @property-read Collection<int,Award> $awards
  */
 final class User extends Authenticatable
 {
@@ -93,6 +94,14 @@ final class User extends Authenticatable
     {
         return $this->hasMany(
             related: Education::class,
+            foreignKey: 'user_id',
+        );
+    }
+
+    public function awards(): HasMany
+    {
+        return $this->hasMany(
+            related: Award::class,
             foreignKey: 'user_id',
         );
     }
